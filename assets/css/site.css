@@ -386,15 +386,13 @@ p { text-wrap: pretty; }
 .photo--institute { max-width: 480px; margin-top: 40px; }
 .photo--wide { margin-bottom: 16px; }
 
-/* Clinical reality gallery: 4:3 landscapes in pairs, 3:4 portraits in threes */
-.gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); }
-.gallery__item { grid-column: span 3; margin: 0; }
-.gallery__item--portrait { grid-column: span 2; }
+/* Clinical reality gallery: a row of 4:3 landscapes over a row of 3:4 portraits */
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); }
+.gallery__item { margin: 0; }
 .gallery__frame { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: rgba(247, 241, 228, .06); }
 .gallery__item--portrait .gallery__frame { aspect-ratio: 3 / 4; }
 .gallery__frame img { width: 100%; height: 100%; object-fit: cover; }
 .gallery figcaption { margin-top: 10px; font-size: .9375rem; color: var(--ivory-soft); }
-.gallery__note { grid-column: span 3; align-self: end; max-width: 30em; padding-bottom: 34px; font-size: .9375rem; color: var(--ivory-soft); }
 .gallery__item:focus { outline: none; }
 
 /* Graphic photos stay blurred until the viewer chooses to see them (only when scripts run). */
@@ -458,7 +456,6 @@ p { text-wrap: pretty; }
   .gallery__item--portrait { grid-column: span 1; }
   .gallery__item--odd { grid-column: span 2; }
   .gallery__item--odd .gallery__frame { aspect-ratio: 4 / 3; }
-  .gallery__note { grid-column: span 2; padding-bottom: 0; }
   .rows > li, .commitments > li { grid-template-columns: minmax(0, 1fr); }
   .rows p { font-size: 1.0625rem; }
   .cascade li { --step: 0%; }
