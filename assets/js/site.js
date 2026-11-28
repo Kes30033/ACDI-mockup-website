@@ -59,6 +59,15 @@ if (subnav) {
   update();
 }
 
+// Graphic photos stay blurred until the viewer asks to see them
+document.querySelectorAll('.gallery__reveal').forEach((button) => {
+  button.addEventListener('click', () => {
+    const item = button.closest('.is-sensitive');
+    item.classList.add('is-revealed');
+    item.focus();
+  });
+});
+
 // The interest form is not connected to a service yet, so it confirms that nothing was sent.
 const form = document.getElementById('interest-form');
 

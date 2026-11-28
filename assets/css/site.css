@@ -368,6 +368,48 @@ p { text-wrap: pretty; }
   transition: background-color .18s ease, color .18s ease, border-color .18s ease;
 }
 
+/* Photographs: one corner cut to an arc from the mark, framed by a brass line */
+.photo { margin: 0; }
+.photo img {
+  width: 100%;
+  border-top-right-radius: clamp(64px, 13vw, 200px);
+  outline: 1px solid var(--brass); outline-offset: 8px;
+  background: var(--rule-light);
+}
+.photo--wide img { border-top-right-radius: 0; border-bottom-left-radius: clamp(64px, 13vw, 200px); }
+.why { grid-template-areas: "eyebrow text" "photo text"; grid-template-rows: auto 1fr; row-gap: 36px; }
+.why__eyebrow { grid-area: eyebrow; }
+.why__text { grid-area: text; }
+.why__photo { grid-area: photo; align-self: start; }
+.tier-long .photo { max-width: 760px; margin-top: 36px; }
+.photo--expect { margin-top: 40px; }
+.photo--institute { max-width: 480px; margin-top: 40px; }
+.photo--wide { margin-bottom: 16px; }
+
+/* Clinical reality gallery: 4:3 landscapes in pairs, 3:4 portraits in threes */
+.gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); }
+.gallery__item { grid-column: span 3; margin: 0; }
+.gallery__item--portrait { grid-column: span 2; }
+.gallery__frame { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: rgba(247, 241, 228, .06); }
+.gallery__item--portrait .gallery__frame { aspect-ratio: 3 / 4; }
+.gallery__frame img { width: 100%; height: 100%; object-fit: cover; }
+.gallery figcaption { margin-top: 10px; font-size: .9375rem; color: var(--ivory-soft); }
+.gallery__note { grid-column: span 3; align-self: end; max-width: 30em; padding-bottom: 34px; font-size: .9375rem; color: var(--ivory-soft); }
+.gallery__item:focus { outline: none; }
+
+/* Graphic photos stay blurred until the viewer chooses to see them (only when scripts run). */
+.gallery__reveal { display: none; }
+.js .is-sensitive:not(.is-revealed) img { filter: blur(32px) saturate(.5); transform: scale(1.15); }
+.js .is-sensitive:not(.is-revealed) .gallery__reveal {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 20px; border: 0; background: rgba(13, 27, 42, .6); color: var(--ivory);
+  font: 400 1rem/1.4 var(--sans); text-align: center; cursor: pointer;
+}
+.gallery__reveal strong { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid rgba(247, 241, 228, .7); font-weight: 600; }
+@media (hover: hover) {
+  .gallery__reveal:hover strong { background: var(--ivory); color: var(--navy); }
+}
+
 .page-head--missing .page-head__copy { padding-block: clamp(72px, 10vw, 148px); }
 .page-head--missing .btn-row { margin-top: 32px; }
 
@@ -409,6 +451,14 @@ p { text-wrap: pretty; }
   .page-head__shape { width: 42%; margin-left: auto; }
   .split, .split--even, .role, .founders, .form { grid-template-columns: minmax(0, 1fr); }
   .split--form > .form, .split--form > .ways { grid-column: auto; grid-row: auto; }
+  .why { grid-template-areas: "eyebrow" "text" "photo"; grid-template-rows: auto; row-gap: 28px; }
+  .photo--wide img { aspect-ratio: 16 / 10; object-fit: cover; object-position: 62% 50%; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery__item { grid-column: span 2; }
+  .gallery__item--portrait { grid-column: span 1; }
+  .gallery__item--odd { grid-column: span 2; }
+  .gallery__item--odd .gallery__frame { aspect-ratio: 4 / 3; }
+  .gallery__note { grid-column: span 2; padding-bottom: 0; }
   .rows > li, .commitments > li { grid-template-columns: minmax(0, 1fr); }
   .rows p { font-size: 1.0625rem; }
   .cascade li { --step: 0%; }
