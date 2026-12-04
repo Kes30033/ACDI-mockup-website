@@ -1,6 +1,6 @@
 # ACDI website mockup
 
-**Live site: https://kes30033.github.io/ACDI-mockup-website/**
+**Live site: https://theacdi.com**
 
 Review mockup of the public website for the Advanced Clinical Design Institute. Copy and imagery are pending Founder approval.
 
